@@ -1,4 +1,29 @@
+# Virtual environments
 venv/
-data/
-*.csv
+.venv/
+env/
+
+# Python bytecode & cache
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Data files (large datasets ignored from version control)
+data/raw/*
+data/processed/*
+data/outputs/*.csv
+*.csv
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/outputs/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

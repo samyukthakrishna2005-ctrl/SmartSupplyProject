@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Smart Supply Chain Command Center</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg-base: #06080b;
+            --card-bg: #0e1217;
+            --border-color: #1f2733;
+            --accent-green: #00ff88;
+            --accent-red: #ff385c;
+            --accent-purple: #b388ff;
+            --accent-blue: #00d2ff;
+            --accent-yellow: #ffc400;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: #d1d5db;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: #0a0e14 !important;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-text {
+            color: #00e5ff;
+            letter-spacing: 0.5px;
+        }
+
+        /* Metric KPI cards */
+        .kpi-card {
+            background: #0d1219;
+            border: 1px solid #1a222e;
+            border-radius: 10px;
+            padding: 14px 18px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .kpi-card:hover {
+            border-color: #2e3a4e;
+            transform: translateY(-2px);
+        }
+        .kpi-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0;
+        }
+        .kpi-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #8899a6;
+            margin-bottom: 2px;
+        }
+
+        /* Feature Module Cards */
+        .module-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s ease-in-out;
+        }
+        .module-card:hover {
+            border-color: #334155;
+        }
+
+        .card-header {
+            padding: 12px 20px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Accent Headings */
+        .header-green {
+            background-color: #0c1c14 !important;
+            color: var(--accent-green);
+            border-bottom: 1px solid #143522;
+        }
+        .header-red {
+            background-color: #1f0f13 !important;
+            color: var(--accent-red);
+            border-bottom: 1px solid #3c1a22;
+        }
+        .header-purple {
+            background-color: #171124 !important;
+            color: var(--accent-purple);
+            border-bottom: 1px solid #30204d;
+        }
+        .header-blue {
+            background-color: #0a1724 !important;
+            color: var(--accent-blue);
+            border-bottom: 1px solid #132f4c;
+        }
+        .header-yellow {
+            background-color: #1f1b0c !important;
+            color: var(--accent-yellow);
+            border-bottom: 1px solid #3d3416;
+        }
+
+        /* Table styles */
+        .table-responsive {
+            max-height: 380px;
+            scrollbar-width: thin;
+            scrollbar-color: #2a3441 #0e1217;
+        }
+        .table {
+            font-size: 0.84rem;
+            margin-bottom: 0;
+            color: #d1d5db;
+        }
+        .table th {
+            background-color: #121820 !important;
+            color: #f3f4f6;
+            font-weight: 600;
+            border-color: #222c3a;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            padding: 10px 14px;
+        }
+        .table td {
+            border-color: #18202a;
+            padding: 9px 14px;
+        }
+        .table-striped > tbody > tr:nth-of-type(odd) > * {
+            background-color: rgba(255, 255, 255, 0.015);
+        }
+        .table-hover > tbody > tr:hover > * {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        .badge-subtle {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-dark px-4 py-3 mb-4">
+        <div class="d-flex align-items-center">
+            <span class="navbar-brand mb-0 h1 brand-text fw-bold">
+                <i class="bi bi-cpu me-2"></i>Enterprise Smart Supply Chain Command Center
+            </span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <span class="badge bg-dark border border-secondary text-light px-3 py-2">
+                <i class="bi bi-circle-fill text-success me-1" style="font-size: 8px;"></i>
+                Pipeline Status: <strong class="text-success">ONLINE</strong>
+            </span>
+            <span class="text-secondary small d-none d-md-inline">5 Intelligence Modules</span>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4 mb-5">
+        <!-- KPI Ribbon -->
+        <div class="row g-3 mb-4">
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-label">Active Modules</div>
+                    <div class="kpi-val text-info">5 / 5</div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-label">Inventory Categories</div>
+                    <div class="kpi-val text-success">{{ stats.inventory_categories }}</div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-label">Financial Anomalies</div>
+                    <div class="kpi-val text-danger">{{ stats.fraud_flagged }}</div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-label">Transactions Scanned</div>
+                    <div class="kpi-val text-warning">{{ stats.fraud_analyzed }}</div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-label">Customers Segmented</div>
+                    <div class="kpi-val" style="color: var(--accent-purple)">{{ stats.customers_segmented }}</div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-label">Demand Forecasts</div>
+                    <div class="kpi-val text-primary">{{ stats.demand_categories }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 Supply Chain Intelligence Modules Grid -->
+        <div class="row g-4">
+            <!-- Module 1: Inventory & Safety Stock -->
+            <div class="col-xl-6 col-lg-12">
+                <div class="module-card h-100">
+                    <div class="card-header header-green">
+                        <span><i class="bi bi-boxes me-2"></i>Inventory & Safety Stock Optimization</span>
+                        <span class="badge bg-success-subtle text-success-emphasis badge-subtle">95% Service Level</span>
+                    </div>
+                    <div class="card-body p-0 table-responsive">
+                        {{ inventory_table | safe }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 2: Financial Fraud & Anomaly Flags -->
+            <div class="col-xl-6 col-lg-12">
+                <div class="module-card h-100">
+                    <div class="card-header header-red">
+                        <span><i class="bi bi-shield-exclamation me-2"></i>Financial Fraud & Anomaly Flags</span>
+                        <span class="badge bg-danger-subtle text-danger-emphasis badge-subtle">Isolation Forest</span>
+                    </div>
+                    <div class="card-body p-0 table-responsive">
+                        {{ fraud_table | safe }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 3: Customer RFM Segmentation Engine -->
+            <div class="col-xl-6 col-lg-12">
+                <div class="module-card h-100">
+                    <div class="card-header header-purple">
+                        <span><i class="bi bi-people me-2"></i>Customer RFM Segmentation Engine</span>
+                        <span class="badge bg-primary-subtle text-primary-emphasis badge-subtle">Quartile Quartiles (1-4)</span>
+                    </div>
+                    <div class="card-body p-0 table-responsive">
+                        {{ segmentation_table | safe }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 4: Demand Forecasting Module -->
+            <div class="col-xl-6 col-lg-12">
+                <div class="module-card h-100">
+                    <div class="card-header header-blue">
+                        <span><i class="bi bi-graph-up-arrow me-2"></i>Demand Forecasting Module</span>
+                        <span class="badge bg-info-subtle text-info-emphasis badge-subtle">Category Aggregate</span>
+                    </div>
+                    <div class="card-body p-0 table-responsive">
+                        {{ forecast_table | safe }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 5: Advanced Shipping Risk Analysis -->
+            <div class="col-12">
+                <div class="module-card">
+                    <div class="card-header header-yellow">
+                        <span><i class="bi bi-truck me-2"></i>Advanced Shipping Risk Analysis</span>
+                        <span class="badge bg-warning-subtle text-warning-emphasis badge-subtle">Random Forest Classifier</span>
+                    </div>
+                    <div class="card-body p-0 table-responsive">
+                        {{ shipping_table | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

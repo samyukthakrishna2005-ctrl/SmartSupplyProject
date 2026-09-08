@@ -1,69 +1,75 @@
-import streamlit as st
+"""
+Enterprise Smart Supply Chain Command Center - Flask Web Dashboard.
+Visualizes summary tables and KPIs for all 5 supply chain intelligence modules.
+"""
+from pathlib import Path
+from flask import Flask, render_template
 import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
 
-st.set_page_config(page_title="SmartSupply Dashboard", page_icon="📦", layout="wide")
+from src.config import SUMMARY_FILES, resolve_data_file
 
-# Loading your actual cleaned dataset
-@st.cache_data
-def load_data():
-    return pd.read_csv('datacoe_cleaned.csv')
+app = Flask(__name__)
+app.config['TEMPLATES_AUTO_RELOAD'] = True
 
-dfData = load_data()
+def load_summary_table(file_key: str, max_rows: int = 5):
+    """
+    Load summary dataset and convert to styled HTML table and summary stats.
+    """
+    target_path = SUMMARY_FILES.get(file_key)
+    if not target_path or not target_path.exists():
+        # Fallback search
+        filename = f"{file_key}_summary.csv"
+        target_path = resolve_data_file(filename)
 
-st.title("📦 SmartSupply: Intelligent Inventory & Demand Decision-Support System")
-st.markdown("Transitioning historical supply chain data into actionable procurement and inventory replenishment strategies.")
-st.markdown("---")
+    if target_path.exists():
+        try:
+            df = pd.read_csv(target_path)
+            table_html = df.head(max_rows).to_html(
+                classes='table table-dark table-hover table-striped table-bordered align-middle mb-0 text-nowrap',
+                index=False
+            )
+            return table_html, len(df), True
+        except Exception as e:
+            return f"<p class='text-danger p-3 mb-0'>Error reading data: {e}</p>", 0, False
+    return "<p class='text-muted p-3 mb-0'>Data not available. Please run the pipeline.</p>", 0, False
 
-st.sidebar.header("⚙️ Inventory Control Panel")
-lead_time = st.sidebar.slider("Supplier Lead Time (Days)", 1, 30, 5)
-safety_stock = st.sidebar.slider("Safety Stock Buffer", 0, 500, 150)
-current_inventory = st.sidebar.number_input("Current Warehouse Inventory Level", 0, value=1500, step=50)
+@app.route('/')
+def dashboard():
+    inv_html, inv_count, inv_ok = load_summary_table('inventory')
+    fraud_html, fraud_count, fraud_ok = load_summary_table('fraud')
+    seg_html, seg_count, seg_ok = load_summary_table('segmentation')
+    forecast_html, forecast_count, forecast_ok = load_summary_table('demand')
+    shipping_html, shipping_count, shipping_ok = load_summary_table('shipping')
 
-sales_column = 'Sales per order' if 'Sales per order' in dfData.columns else 'Sales'
-avg_daily_demand = dfData[sales_column].mean()
-rop = (avg_daily_demand * lead_time) + safety_stock
-recommended_po = max(0, (rop + safety_stock) - current_inventory)
+    # Calculate additional quick metrics if fraud file exists
+    fraud_flagged = 0
+    fraud_path = SUMMARY_FILES['fraud']
+    if fraud_path.exists():
+        try:
+            fdf = pd.read_csv(fraud_path)
+            if 'is_fraud_risk' in fdf.columns:
+                fraud_flagged = int(fdf['is_fraud_risk'].sum())
+        except Exception:
+            pass
 
-col1, col2, col3 = st.columns(3)
-with col1:
-    st.metric("Average Daily Demand (Forecast)", f"{avg_daily_demand:.2f} units")
-with col2:
-    st.metric("Calculated Reorder Point (ROP)", f"{rop:.2f} units")
-with col3:
-    st.metric("Current Inventory Status", f"{current_inventory} units")
+    stats = {
+        'inventory_categories': inv_count,
+        'fraud_analyzed': fraud_count,
+        'fraud_flagged': fraud_flagged,
+        'customers_segmented': seg_count,
+        'demand_categories': forecast_count,
+        'shipping_samples': shipping_count,
+    }
 
-st.markdown("### 🚨 Automated Procurement & Inventory Alerts")
-if current_inventory < rop:
-    st.error(f"⚠️ **LOW INVENTORY ALERT**: Current stock ({current_inventory} units) is below the Reorder Point!")
-    st.success(f"💡 **Recommended Purchase Order Quantity:** **{recommended_po:.2f} units**")
-else:
-    st.success("✅ **INVENTORY HEALTHY**: Stock levels are safely above the Reorder Point.")
+    return render_template(
+        'index.html',
+        inventory_table=inv_html,
+        fraud_table=fraud_html,
+        segmentation_table=seg_html,
+        forecast_table=forecast_html,
+        shipping_table=shipping_html,
+        stats=stats
+    )
 
-st.markdown("---")
-st.markdown("### 📈 Historical Sales & Demand Forecast")
-
-daily_avg_demand = dfData[sales_column].mean()
-rop = (daily_avg_demand * lead_time) + safety_stock
-
-fig, ax = plt.subplots(figsize=(12, 5))
-sales_values = dfData[sales_column].head(30).values
-days = range(len(sales_values))
-
-# Plot historical sales data
-ax.plot(days, sales_values, label="Historical Demand", color="blue", marker='o', markersize=3)
-
-# Create a dynamic projected inventory curve that responds to your sliders
-projected_inventory = [max(0, 500 - (d * daily_avg_demand) + safety_stock) for d in days]
-ax.plot(days, projected_inventory, label="Projected Inventory Trend", color="orange", linestyle="--")
-
-# Plot the dynamic reorder point threshold line
-ax.axhline(y=rop, color="red", linestyle="dotted", label=f"Dynamic Reorder Point ({rop:.1f})")
-
-ax.set_xlabel("Timeline (Days)")
-ax.set_ylabel("Quantity")
-ax.legend(loc="upper left")
-ax.grid(True, linestyle=":", alpha=0.6)
-
-st.pyplot(fig)
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)
