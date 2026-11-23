@@ -1,285 +1,957 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enterprise Smart Supply Chain Command Center</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <style>
-        :root {
-            --bg-base: #06080b;
-            --card-bg: #0e1217;
-            --border-color: #1f2733;
-            --accent-green: #00ff88;
-            --accent-red: #ff385c;
-            --accent-purple: #b388ff;
-            --accent-blue: #00d2ff;
-            --accent-yellow: #ffc400;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusChain India | FMCG Supply Chain & Distribution Platform</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-pitch: #050506;
+      --surface-charcoal: #111215;
+      --surface-gray-dark: #1a1c21;
+      --surface-gray-mid: #24272f;
+      --border-gray: #323640;
+      --text-white: #f4f5f7;
+      --text-gray: #9ca3af;
+      --pop-orange: #ff5a1f;
+      --pop-orange-hover: #e04810;
+      --pop-orange-soft: rgba(255, 90, 31, 0.14);
+      --pop-green: #00e676;
+      --pop-yellow: #ffea00;
+      --pop-red: #ff2a55;
+    }
 
-        body {
-            background-color: var(--bg-base);
-            color: #d1d5db;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            min-height: 100vh;
-        }
+    body {
+      background-color: var(--bg-pitch);
+      color: var(--text-white);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
 
-        .navbar {
-            background-color: #0a0e14 !important;
-            border-bottom: 1px solid var(--border-color);
-        }
+    /* Pitch Black & Pop Orange Top Navigation */
+    .top-navbar {
+      background-color: #000000;
+      border-bottom: 2px solid var(--pop-orange);
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
 
-        .brand-text {
-            color: #00e5ff;
-            letter-spacing: 0.5px;
-        }
+    .brand-title {
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
 
-        /* Metric KPI cards */
-        .kpi-card {
-            background: #0d1219;
-            border: 1px solid #1a222e;
-            border-radius: 10px;
-            padding: 14px 18px;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-        .kpi-card:hover {
-            border-color: #2e3a4e;
-            transform: translateY(-2px);
-        }
-        .kpi-val {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0;
-        }
-        .kpi-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: #8899a6;
-            margin-bottom: 2px;
-        }
+    .brand-dot {
+      color: var(--pop-orange);
+    }
 
-        /* Feature Module Cards */
-        .module-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: border-color 0.2s ease-in-out;
-        }
-        .module-card:hover {
-            border-color: #334155;
-        }
+    .nav-tab-btn {
+      background-color: var(--surface-charcoal);
+      border: 1px solid var(--border-gray);
+      color: var(--text-gray);
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
 
-        .card-header {
-            padding: 12px 20px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+    .nav-tab-btn:hover {
+      color: #ffffff;
+      background-color: var(--surface-gray-dark);
+      border-color: var(--pop-orange);
+    }
 
-        /* Accent Headings */
-        .header-green {
-            background-color: #0c1c14 !important;
-            color: var(--accent-green);
-            border-bottom: 1px solid #143522;
-        }
-        .header-red {
-            background-color: #1f0f13 !important;
-            color: var(--accent-red);
-            border-bottom: 1px solid #3c1a22;
-        }
-        .header-purple {
-            background-color: #171124 !important;
-            color: var(--accent-purple);
-            border-bottom: 1px solid #30204d;
-        }
-        .header-blue {
-            background-color: #0a1724 !important;
-            color: var(--accent-blue);
-            border-bottom: 1px solid #132f4c;
-        }
-        .header-yellow {
-            background-color: #1f1b0c !important;
-            color: var(--accent-yellow);
-            border-bottom: 1px solid #3d3416;
-        }
+    .nav-tab-btn.active {
+      background-color: var(--pop-orange);
+      color: #ffffff;
+      border-color: var(--pop-orange);
+      font-weight: 700;
+    }
 
-        /* Table styles */
-        .table-responsive {
-            max-height: 380px;
-            scrollbar-width: thin;
-            scrollbar-color: #2a3441 #0e1217;
-        }
-        .table {
-            font-size: 0.84rem;
-            margin-bottom: 0;
-            color: #d1d5db;
-        }
-        .table th {
-            background-color: #121820 !important;
-            color: #f3f4f6;
-            font-weight: 600;
-            border-color: #222c3a;
-            position: sticky;
-            top: 0;
-            z-index: 2;
-            padding: 10px 14px;
-        }
-        .table td {
-            border-color: #18202a;
-            padding: 9px 14px;
-        }
-        .table-striped > tbody > tr:nth-of-type(odd) > * {
-            background-color: rgba(255, 255, 255, 0.015);
-        }
-        .table-hover > tbody > tr:hover > * {
-            background-color: rgba(255, 255, 255, 0.05);
-            color: #ffffff;
-        }
+    /* Executive Pitch Black & Gray Hero */
+    .hero-panel {
+      background: linear-gradient(135deg, #000000 0%, #121317 62%, #241610 100%);
+      color: var(--text-white);
+      border-radius: 10px;
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--pop-orange);
+    }
 
-        .badge-subtle {
-            font-size: 0.72rem;
-            font-weight: 600;
-            padding: 4px 8px;
-            border-radius: 6px;
-        }
-    </style>
+    .hero-eyebrow {
+      color: var(--pop-orange);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    /* Cards & Gray Surfaces */
+    .ledger-card {
+      background-color: var(--surface-charcoal);
+      border: 1px solid var(--border-gray);
+      border-radius: 10px;
+    }
+
+    .ledger-card .card-header {
+      background-color: var(--surface-gray-dark);
+      border-bottom: 1px solid var(--border-gray);
+      color: var(--text-white);
+      font-weight: 700;
+      border-top-left-radius: 9px;
+      border-top-right-radius: 9px;
+    }
+
+    .kpi-box {
+      background-color: var(--surface-charcoal);
+      border: 1px solid var(--border-gray);
+      border-top: 3px solid var(--pop-orange);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+
+    .kpi-box.kpi-green { border-top-color: var(--pop-green); }
+    .kpi-box.kpi-yellow { border-top-color: var(--pop-yellow); }
+    .kpi-box.kpi-red { border-top-color: var(--pop-red); }
+
+    .status-strip {
+      background-color: var(--surface-gray-dark);
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--pop-orange);
+      border-radius: 6px;
+    }
+
+    .gray-subpanel {
+      background-color: var(--surface-gray-dark);
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+    }
+
+    .form-control,
+    .form-select {
+      background-color: #090a0c;
+      color: var(--text-white);
+      border-color: #3a3f4b;
+      border-radius: 6px;
+    }
+
+    .form-control::placeholder {
+      color: #6b7280;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      background-color: #0d0e11;
+      color: #ffffff;
+      border-color: var(--pop-orange);
+      box-shadow: 0 0 0 0.2rem rgba(255, 90, 31, 0.22);
+    }
+
+    .btn-orange {
+      background-color: var(--pop-orange);
+      border-color: var(--pop-orange);
+      color: #ffffff;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .btn-orange:hover {
+      background-color: var(--pop-orange-hover);
+      border-color: var(--pop-orange-hover);
+      color: #ffffff;
+    }
+
+    .btn-outline-orange {
+      color: var(--pop-orange);
+      border-color: var(--pop-orange);
+      background-color: transparent;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn-outline-orange:hover {
+      background-color: var(--pop-orange);
+      color: #ffffff;
+    }
+
+    /* Pop Status Signals */
+    .sig-green {
+      background-color: var(--pop-green);
+      color: #050506;
+      font-weight: 800;
+    }
+
+    .sig-yellow {
+      background-color: var(--pop-yellow);
+      color: #050506;
+      font-weight: 800;
+    }
+
+    .sig-red {
+      background-color: var(--pop-red);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .sig-neutral {
+      background-color: var(--surface-gray-mid);
+      color: #e5e7eb;
+      border: 1px solid #434856;
+      font-weight: 600;
+    }
+
+    .ops-table {
+      margin-bottom: 0;
+      color: var(--text-white);
+    }
+
+    .ops-table thead th {
+      background-color: #181a20;
+      color: var(--pop-orange);
+      border-bottom: 1px solid var(--border-gray);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .ops-table tbody td {
+      background-color: var(--surface-charcoal);
+      color: var(--text-white);
+      border-color: #252830;
+      vertical-align: middle;
+    }
+
+    .ops-table tbody tr:nth-child(even) td {
+      background-color: #15171c;
+    }
+
+    .ops-table tbody tr:hover td {
+      background-color: #1f222a;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    footer {
+      background-color: #000000;
+      color: var(--text-gray);
+      border-top: 1px solid var(--border-gray);
+    }
+  </style>
 </head>
-<body>
-    <!-- Top Navbar -->
-    <nav class="navbar navbar-dark px-4 py-3 mb-4">
-        <div class="d-flex align-items-center">
-            <span class="navbar-brand mb-0 h1 brand-text fw-bold">
-                <i class="bi bi-cpu me-2"></i>Enterprise Smart Supply Chain Command Center
-            </span>
-        </div>
-        <div class="d-flex align-items-center gap-3">
-            <span class="badge bg-dark border border-secondary text-light px-3 py-2">
-                <i class="bi bi-circle-fill text-success me-1" style="font-size: 8px;"></i>
-                Pipeline Status: <strong class="text-success">ONLINE</strong>
-            </span>
-            <span class="text-secondary small d-none d-md-inline">5 Intelligence Modules</span>
-        </div>
-    </nav>
+<body class="d-flex flex-column min-vh-100">
 
-    <div class="container-fluid px-4 mb-5">
-        <!-- KPI Ribbon -->
-        <div class="row g-3 mb-4">
-            <div class="col-xl-2 col-md-4 col-sm-6">
-                <div class="kpi-card">
-                    <div class="kpi-label">Active Modules</div>
-                    <div class="kpi-val text-info">5 / 5</div>
-                </div>
-            </div>
-            <div class="col-xl-2 col-md-4 col-sm-6">
-                <div class="kpi-card">
-                    <div class="kpi-label">Inventory Categories</div>
-                    <div class="kpi-val text-success">{{ stats.inventory_categories }}</div>
-                </div>
-            </div>
-            <div class="col-xl-2 col-md-4 col-sm-6">
-                <div class="kpi-card">
-                    <div class="kpi-label">Financial Anomalies</div>
-                    <div class="kpi-val text-danger">{{ stats.fraud_flagged }}</div>
-                </div>
-            </div>
-            <div class="col-xl-2 col-md-4 col-sm-6">
-                <div class="kpi-card">
-                    <div class="kpi-label">Transactions Scanned</div>
-                    <div class="kpi-val text-warning">{{ stats.fraud_analyzed }}</div>
-                </div>
-            </div>
-            <div class="col-xl-2 col-md-4 col-sm-6">
-                <div class="kpi-card">
-                    <div class="kpi-label">Customers Segmented</div>
-                    <div class="kpi-val" style="color: var(--accent-purple)">{{ stats.customers_segmented }}</div>
-                </div>
-            </div>
-            <div class="col-xl-2 col-md-4 col-sm-6">
-                <div class="kpi-card">
-                    <div class="kpi-label">Demand Forecasts</div>
-                    <div class="kpi-val text-primary">{{ stats.demand_categories }}</div>
-                </div>
-            </div>
-        </div>
+  <!-- Top Navigation Header -->
+  <nav class="top-navbar py-3">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2" style="cursor: pointer;" onclick="switchView('home')">
+        <span class="brand-title fs-4">NexusChain<span class="brand-dot">.in</span></span>
+        <span class="badge" style="background-color: var(--pop-orange-soft); color: var(--pop-orange); border: 1px solid rgba(255,90,31,0.4);">FMCG Enterprise Suite</span>
+      </div>
 
-        <!-- 5 Supply Chain Intelligence Modules Grid -->
-        <div class="row g-4">
-            <!-- Module 1: Inventory & Safety Stock -->
-            <div class="col-xl-6 col-lg-12">
-                <div class="module-card h-100">
-                    <div class="card-header header-green">
-                        <span><i class="bi bi-boxes me-2"></i>Inventory & Safety Stock Optimization</span>
-                        <span class="badge bg-success-subtle text-success-emphasis badge-subtle">95% Service Level</span>
-                    </div>
-                    <div class="card-body p-0 table-responsive">
-                        {{ inventory_table | safe }}
-                    </div>
-                </div>
-            </div>
-
-            <!-- Module 2: Financial Fraud & Anomaly Flags -->
-            <div class="col-xl-6 col-lg-12">
-                <div class="module-card h-100">
-                    <div class="card-header header-red">
-                        <span><i class="bi bi-shield-exclamation me-2"></i>Financial Fraud & Anomaly Flags</span>
-                        <span class="badge bg-danger-subtle text-danger-emphasis badge-subtle">Isolation Forest</span>
-                    </div>
-                    <div class="card-body p-0 table-responsive">
-                        {{ fraud_table | safe }}
-                    </div>
-                </div>
-            </div>
-
-            <!-- Module 3: Customer RFM Segmentation Engine -->
-            <div class="col-xl-6 col-lg-12">
-                <div class="module-card h-100">
-                    <div class="card-header header-purple">
-                        <span><i class="bi bi-people me-2"></i>Customer RFM Segmentation Engine</span>
-                        <span class="badge bg-primary-subtle text-primary-emphasis badge-subtle">Quartile Quartiles (1-4)</span>
-                    </div>
-                    <div class="card-body p-0 table-responsive">
-                        {{ segmentation_table | safe }}
-                    </div>
-                </div>
-            </div>
-
-            <!-- Module 4: Demand Forecasting Module -->
-            <div class="col-xl-6 col-lg-12">
-                <div class="module-card h-100">
-                    <div class="card-header header-blue">
-                        <span><i class="bi bi-graph-up-arrow me-2"></i>Demand Forecasting Module</span>
-                        <span class="badge bg-info-subtle text-info-emphasis badge-subtle">Category Aggregate</span>
-                    </div>
-                    <div class="card-body p-0 table-responsive">
-                        {{ forecast_table | safe }}
-                    </div>
-                </div>
-            </div>
-
-            <!-- Module 5: Advanced Shipping Risk Analysis -->
-            <div class="col-12">
-                <div class="module-card">
-                    <div class="card-header header-yellow">
-                        <span><i class="bi bi-truck me-2"></i>Advanced Shipping Risk Analysis</span>
-                        <span class="badge bg-warning-subtle text-warning-emphasis badge-subtle">Random Forest Classifier</span>
-                    </div>
-                    <div class="card-body p-0 table-responsive">
-                        {{ shipping_table | safe }}
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="nav-tab-btn active" id="nav-home" onclick="switchView('home')">Home</button>
+        <button type="button" class="nav-tab-btn" id="nav-command" onclick="switchView('command')">Command Center</button>
+        <button type="button" class="nav-tab-btn" id="nav-analytics" onclick="switchView('analytics')">Analytics &amp; Graphs</button>
+        <button type="button" class="nav-tab-btn" id="nav-about" onclick="switchView('about')">About &amp; Specs</button>
+      </div>
     </div>
+  </nav>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <main class="container my-4 flex-grow-1">
+
+    <!-- ==================== VIEW 1: HOME (EXECUTIVE LANDING) ==================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-panel p-4 p-md-5 mb-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <div class="hero-eyebrow mb-2">Indian FMCG Food &amp; Beverage Distribution Intelligence</div>
+            <h1 class="fw-bold display-6 mb-3 text-white">
+              Real-Time Stock Control, Batch Verification &amp; Dispatch Visibility
+            </h1>
+            <p class="mb-4" style="color: #cbd5e1;">
+              Built for Indian regional distributors and retail supply networks to eliminate stockouts,
+              verify batch authenticity, track order fulfillment in ₹ (INR), and monitor live warehouse health.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-orange px-4 py-2" onclick="switchView('command')">
+                Open Command Center
+              </button>
+              <button type="button" class="btn btn-outline-light px-4 py-2" onclick="switchView('analytics')">
+                View Stock &amp; Delivery Graphs
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="p-3 rounded" style="background-color: #090a0d; border: 1px solid #2e323c;">
+              <div class="small text-uppercase fw-bold mb-2" style="color: var(--pop-orange);">Live Network Snapshot</div>
+              <div class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                <span style="color: var(--text-gray);">Active SKUs / Orders</span>
+                <strong id="homeTotal">{{ stats.total_items }}</strong>
+              </div>
+              <div class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                <span style="color: var(--text-gray);">Delivered (Positive)</span>
+                <strong style="color: var(--pop-green);" id="homeDelivered">{{ stats.delivered }}</strong>
+              </div>
+              <div class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                <span style="color: var(--text-gray);">In Progress / Balanced</span>
+                <strong style="color: var(--pop-yellow);" id="homePending">{{ stats.total_items - stats.delivered - stats.delayed }}</strong>
+              </div>
+              <div class="d-flex justify-content-between pt-2">
+                <span style="color: var(--text-gray);">Low Stock / Delayed Alerts</span>
+                <strong style="color: var(--pop-red);" id="homeAlerts">{{ stats.low_stock + stats.delayed }}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive KPI Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="kpi-box h-100">
+            <div class="small text-uppercase fw-semibold" style="color: var(--text-gray);">Total Catalog &amp; Orders</div>
+            <div class="fs-3 fw-bold mt-1 text-white" id="cardTotal">{{ stats.total_items }}</div>
+            <div class="small mt-1 fw-medium" style="color: var(--pop-orange);">Live SQLite Ledger Synced</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="kpi-box kpi-green h-100">
+            <div class="small text-uppercase fw-semibold" style="color: var(--text-gray);">Fulfilled / Delivered</div>
+            <div class="fs-3 fw-bold mt-1" style="color: var(--pop-green);" id="cardDelivered">{{ stats.delivered }}</div>
+            <span class="badge sig-green mt-1">Positive Completion</span>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="kpi-box kpi-yellow h-100">
+            <div class="small text-uppercase fw-semibold" style="color: var(--text-gray);">Batch &amp; Transit Queue</div>
+            <div class="fs-3 fw-bold mt-1" style="color: var(--pop-yellow);" id="cardInProgress">{{ stats.total_items - stats.delivered - stats.delayed }}</div>
+            <span class="badge sig-yellow mt-1">Verified &amp; Balanced</span>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="kpi-box kpi-red h-100">
+            <div class="small text-uppercase fw-semibold" style="color: var(--text-gray);">Shortage &amp; Delay Risk</div>
+            <div class="fs-3 fw-bold mt-1" style="color: var(--pop-red);" id="cardLow">{{ stats.low_stock }}</div>
+            <span class="badge sig-red mt-1">Reorder Action Required</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview Graph + Platform Capabilities -->
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="card ledger-card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span>Product Stock Coverage (% of Reorder Target)</span>
+              <button class="btn btn-sm btn-outline-orange" onclick="switchView('analytics')">Full Analytics</button>
+            </div>
+            <div class="card-body">
+              <canvas id="homeStockChart" height="150"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card ledger-card h-100">
+            <div class="card-header">Core Platform Modules</div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div class="d-flex flex-column gap-2">
+                <div class="p-3 gray-subpanel">
+                  <strong class="text-white">1. Live Stock &amp; Shortage Ledger</strong>
+                  <div class="small" style="color: var(--text-gray);">Edit product IDs, stock counts, reorder targets, and order quantities directly.</div>
+                </div>
+                <div class="p-3 gray-subpanel">
+                  <strong class="text-white">2. Batch &amp; Status Verification</strong>
+                  <div class="small" style="color: var(--text-gray);">Instant lookup by product, SKU, batch code, or retailer with pop color signals.</div>
+                </div>
+                <div class="p-3 gray-subpanel">
+                  <strong class="text-white">3. Visual Capacity &amp; Progress Analytics</strong>
+                  <div class="small" style="color: var(--text-gray);">Track exact stock percentage vs. target and delivery progress across every SKU.</div>
+                </div>
+              </div>
+              <button class="btn btn-orange w-100 mt-3" onclick="switchView('command')">Manage Inventory &amp; Orders</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: COMMAND CENTER (OPERATIONS) ==================== -->
+    <section id="view-command" class="view-section">
+      <!-- Search & Live Item Verification -->
+      <div class="card ledger-card mb-4">
+        <div class="card-header">Search &amp; Verify Item Status</div>
+        <div class="card-body">
+          <div class="row g-2">
+            <div class="col-md-7">
+              <input
+                type="text"
+                id="searchBox"
+                class="form-control"
+                placeholder="Search by product name, item ID, SKU, or batch..."
+                oninput="fetchItems()"
+              />
+            </div>
+            <div class="col-md-3">
+              <select id="statusFilter" class="form-select" onchange="fetchItems()">
+                <option value="ALL">All Statuses</option>
+                <option value="Pending">Pending (Balanced / Queued)</option>
+                <option value="Dispatched">Dispatched</option>
+                <option value="In Transit">In Transit</option>
+                <option value="Delayed">Delayed (Alert)</option>
+                <option value="Delivered">Delivered (Completed)</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button type="button" class="btn btn-orange" onclick="clearSearch()">Reset Filter</button>
+            </div>
+          </div>
+
+          <div id="itemStatusSpotlight" class="mt-3 p-3 status-strip"></div>
+        </div>
+      </div>
+
+      <!-- Add New Product / Order -->
+      <div class="card ledger-card mb-4">
+        <div class="card-header">
+          + Add New Product / Order Entry
+        </div>
+        <div class="card-body">
+          <div class="row g-2">
+            <div class="col-md-2">
+              <input type="text" id="addOrderId" class="form-control form-control-sm" placeholder="Item / Order ID" />
+            </div>
+            <div class="col-md-3">
+              <input type="text" id="addProduct" class="form-control form-control-sm" placeholder="Product Name *" />
+            </div>
+            <div class="col-md-2">
+              <input type="number" id="addStock" class="form-control form-control-sm" placeholder="Stock Units" value="50" />
+            </div>
+            <div class="col-md-2">
+              <input type="number" id="addQtyNeeded" class="form-control form-control-sm" placeholder="Qty Ordered / Needed" value="15" />
+            </div>
+            <div class="col-md-2">
+              <input type="number" id="addReorder" class="form-control form-control-sm" placeholder="Reorder Target" value="30" />
+            </div>
+            <div class="col-md-1 d-grid">
+              <button type="button" class="btn btn-sm btn-orange" onclick="addItem()">Add</button>
+            </div>
+          </div>
+          <div id="addMsg" class="small mt-2"></div>
+        </div>
+      </div>
+
+      <!-- Live Editable Stock & Order Ledger -->
+      <div class="card ledger-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span>Stock &amp; Order Control Ledger (Edit Values &amp; Save)</span>
+          <span id="saveBanner" class="small fw-semibold"></span>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table ops-table align-middle">
+              <thead>
+                <tr>
+                  <th>Item / Order ID</th>
+                  <th>Product Name</th>
+                  <th>Stock Left</th>
+                  <th>Qty Ordered / Needed</th>
+                  <th>Reorder Target</th>
+                  <th>Stock Health %</th>
+                  <th>Balance / Alert</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="itemsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ANALYTICS & GRAPHS ==================== -->
+    <section id="view-analytics" class="view-section">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+          <h4 class="fw-bold mb-0 text-white">Product Stock, Fulfillment &amp; Status Analytics</h4>
+          <small style="color: var(--text-gray);">Live percentage breakdowns calculated directly from your warehouse ledger</small>
+        </div>
+        <button class="btn btn-sm btn-orange" onclick="switchView('command')">Edit Stock Numbers</button>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="card ledger-card h-100">
+            <div class="card-header">
+              Stock Available vs. Reorder Target (Units)
+            </div>
+            <div class="card-body">
+              <canvas id="analyticsBarChart" height="145"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card ledger-card h-100">
+            <div class="card-header">
+              Delivery &amp; Order Status Share (%)
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+              <canvas id="analyticsDoughnutChart" height="210"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product-by-Product Visual Progress Cards -->
+      <div class="card ledger-card">
+        <div class="card-header">
+          Product-Wise Stock Percentage &amp; Fulfillment Progress
+        </div>
+        <div class="card-body">
+          <div class="row g-3" id="productProgressCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ABOUT & ENTERPRISE SPECS ==================== -->
+    <section id="view-about" class="view-section">
+      <div class="card ledger-card mb-4">
+        <div class="card-header">About NexusChain India — FMCG Distribution Platform</div>
+        <div class="card-body">
+          <h5 class="fw-bold mb-2 text-white">Built for Modern Indian Food &amp; Beverage Supply Chains</h5>
+          <p style="color: var(--text-gray);">
+            NexusChain replaces scattered spreadsheets and manual phone follow-ups with a single high-contrast
+            operations ledger. Distributors can monitor live SKU stock against reorder thresholds, verify batch codes,
+            track dispatch status from warehouse to kirana/supermarket, and identify stock shortages before lost sales occur.
+          </p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-4">
+              <div class="p-3 gray-subpanel h-100">
+                <div class="fw-bold mb-1" style="color: var(--pop-orange);">Signal-Driven Governance</div>
+                <p class="small mb-0" style="color: var(--text-gray);">
+                  High-pop status signals: <span class="badge sig-green">Pop Green</span> for healthy stock &amp; completed deliveries,
+                  <span class="badge sig-yellow">Pop Yellow</span> for verified batches &amp; active transit, and
+                  <span class="badge sig-red">Pop Red</span> for immediate reorder shortages or delays.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 gray-subpanel h-100">
+                <div class="fw-bold mb-1" style="color: var(--pop-orange);">Indian FMCG Ready</div>
+                <p class="small mb-0" style="color: var(--text-gray);">
+                  Supports INR (₹) valuation, GST slab calculations, batch &amp; shelf-life expiry tracking,
+                  and retailer-level fulfillment workflows across urban and regional distribution beats.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 gray-subpanel h-100">
+                <div class="fw-bold mb-1" style="color: var(--pop-orange);">Enterprise Pilot Deployment</div>
+                <p class="small mb-0" style="color: var(--text-gray);">
+                  Lightweight Python + Flask + SQLite architecture capable of running on local warehouse terminals
+                  or cloud servers with instant search and real-time analytics.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-3 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center small">
+      <span>NexusChain India &bull; Enterprise FMCG Supply Chain &amp; Inventory Platform</span>
+      <span>INR (₹) &bull; Real-Time SQLite Ledger &amp; Visual Analytics</span>
+    </div>
+  </footer>
+
+  <script>
+    const INITIAL_ORDERS = {{ orders | tojson }};
+    let currentItems = Array.isArray(INITIAL_ORDERS) ? INITIAL_ORDERS : [];
+    const STATUS_LIST = ["Pending", "Dispatched", "In Transit", "Delayed", "Delivered"];
+
+    let homeStockChart = null;
+    let analyticsBarChart = null;
+    let analyticsDoughnutChart = null;
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => btn.classList.remove("active"));
+
+      const target = document.getElementById("view-" + viewName);
+      const navBtn = document.getElementById("nav-" + viewName);
+      if (target) target.classList.add("active");
+      if (navBtn) navBtn.classList.add("active");
+
+      renderAllCharts(currentItems);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === "Delivered") return "sig-green";
+      if (status === "Delayed") return "sig-red";
+      return "sig-yellow";
+    }
+
+    function computeStockPercent(item) {
+      const target = Math.max(1, Number(item.reorder_level) || 1);
+      const stock = Math.max(0, Number(item.stock_units) || 0);
+      return Math.round((stock / target) * 100);
+    }
+
+    function updateSummaryCounters(items) {
+      const total = items.length;
+      const delivered = items.filter(x => x.delivery_status === "Delivered").length;
+      const delayed = items.filter(x => x.delivery_status === "Delayed").length;
+      const lowStock = items.filter(x => x.low_stock).length;
+      const inProgress = Math.max(0, total - delivered - delayed);
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setTxt("homeTotal", total);
+      setTxt("homeDelivered", delivered);
+      setTxt("homePending", inProgress);
+      setTxt("homeAlerts", lowStock + delayed);
+
+      setTxt("cardTotal", total);
+      setTxt("cardDelivered", delivered);
+      setTxt("cardInProgress", inProgress);
+      setTxt("cardLow", lowStock);
+    }
+
+    function updateSpotlight(items, queryText) {
+      const box = document.getElementById("itemStatusSpotlight");
+      if (!box) return;
+
+      if (!items || items.length === 0) {
+        box.innerHTML = `<span class="fw-semibold" style="color: var(--pop-red);">No matching record for "<strong>${queryText}</strong>".</span>`;
+        return;
+      }
+      const top = items[0];
+      const stClass = getStatusBadgeClass(top.delivery_status);
+      const stockClass = top.low_stock ? "sig-red" : "sig-green";
+      const pct = computeStockPercent(top);
+
+      box.innerHTML = `
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <span class="small fw-semibold" style="color: var(--text-gray);">ACTIVE RECORD CHECK (${items.length} found):</span>
+            <strong class="ms-1 text-white">${top.product_name}</strong>
+            <span class="badge sig-neutral ms-1">${top.order_id} / ${top.sku}</span>
+            <span class="badge sig-yellow ms-1">Batch Verified: ${top.batch_code}</span>
+          </div>
+          <div>
+            <span class="badge ${stClass}">${top.delivery_status}</span>
+            <span class="badge ${stockClass} ms-1">
+              Stock: ${top.stock_units} (${pct}% of ${top.reorder_level} target)
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTable(items) {
+      const tbody = document.getElementById("itemsTableBody");
+      const q = (document.getElementById("searchBox")?.value || "").trim();
+      updateSpotlight(items, q);
+
+      if (!items || items.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4" style="color: var(--text-gray);">No matching records found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = items.map(item => {
+        const pct = computeStockPercent(item);
+        let pctClass = "sig-green";
+        if (pct < 100) pctClass = "sig-red";
+        else if (pct <= 115) pctClass = "sig-yellow";
+
+        let balanceBadge = `<span class="badge sig-green">Healthy Surplus</span>`;
+        if (item.items_needed > 0) {
+          balanceBadge = `<span class="badge sig-red">Shortage: ${item.items_needed}</span>`;
+        } else if (item.stock_units === item.reorder_level) {
+          balanceBadge = `<span class="badge sig-yellow">At Target</span>`;
+        }
+
+        const options = STATUS_LIST.map(st =>
+          `<option value="${st}" ${item.delivery_status === st ? "selected" : ""}>${st}</option>`
+        ).join("");
+
+        return `
+          <tr data-id="${item.id}">
+            <td style="min-width: 130px;">
+              <input type="text" class="form-control form-control-sm edit-order-id" value="${item.order_id}" />
+            </td>
+            <td style="min-width: 200px;">
+              <input type="text" class="form-control form-control-sm edit-product" value="${item.product_name}" />
+            </td>
+            <td style="width: 105px;">
+              <input type="number" class="form-control form-control-sm edit-stock" value="${item.stock_units}" />
+            </td>
+            <td style="width: 115px;">
+              <input type="number" class="form-control form-control-sm edit-qty" value="${item.quantity_ordered}" />
+            </td>
+            <td style="width: 105px;">
+              <input type="number" class="form-control form-control-sm edit-reorder" value="${item.reorder_level}" />
+            </td>
+            <td><span class="badge ${pctClass}">${pct}%</span></td>
+            <td>${balanceBadge}</td>
+            <td style="min-width: 135px;">
+              <select class="form-select form-select-sm edit-status">${options}</select>
+            </td>
+            <td>
+              <button type="button" class="btn btn-sm btn-outline-orange" onclick="saveRow(${item.id}, this)">
+                Save
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderProductProgressCards(items) {
+      const container = document.getElementById("productProgressCards");
+      if (!container) return;
+
+      if (!items || items.length === 0) {
+        container.innerHTML = '<div class="col-12" style="color: var(--text-gray);">No product records available to graph.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const pct = computeStockPercent(item);
+        const barWidth = Math.min(100, pct);
+        let barColor = "#00e676";
+        let badgeClass = "sig-green";
+        let healthLabel = "Healthy Stock";
+
+        if (pct < 100) {
+          barColor = "#ff2a55";
+          badgeClass = "sig-red";
+          healthLabel = `Short by ${item.items_needed} units`;
+        } else if (pct <= 115) {
+          barColor = "#ffea00";
+          badgeClass = "sig-yellow";
+          healthLabel = "Balanced Level";
+        }
+
+        const statusClass = getStatusBadgeClass(item.delivery_status);
+
+        return `
+          <div class="col-md-6">
+            <div class="p-3 gray-subpanel">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <div>
+                  <strong class="text-white">${item.product_name}</strong>
+                  <div class="small" style="color: var(--text-gray);">${item.order_id} &bull; Batch ${item.batch_code}</div>
+                </div>
+                <span class="badge ${statusClass}">${item.delivery_status}</span>
+              </div>
+
+              <div class="d-flex justify-content-between small fw-semibold mt-2 mb-1">
+                <span style="color: #d1d5db;">Stock Coverage: ${item.stock_units} / ${item.reorder_level} units (${pct}%)</span>
+                <span class="badge ${badgeClass}">${healthLabel}</span>
+              </div>
+
+              <div class="progress" style="height: 10px; background-color: #090a0c;">
+                <div class="progress-bar" role="progressbar" style="width: ${barWidth}%; background-color: ${barColor};"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAllCharts(items) {
+      renderProductProgressCards(items);
+
+      const labels = items.map(x => x.product_name.length > 20 ? x.product_name.slice(0, 20) + "…" : x.product_name);
+      const stockVals = items.map(x => x.stock_units);
+      const targetVals = items.map(x => x.reorder_level);
+      const pctVals = items.map(x => computeStockPercent(x));
+      const pctColors = pctVals.map(p => p < 100 ? "#ff2a55" : (p <= 115 ? "#ffea00" : "#00e676"));
+
+      const axisColor = "#9ca3af";
+      const gridColor = "#262932";
+
+      const homeCtx = document.getElementById("homeStockChart");
+      if (homeCtx) {
+        if (homeStockChart) homeStockChart.destroy();
+        homeStockChart = new Chart(homeCtx, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{
+              label: "Stock Coverage (%)",
+              data: pctVals,
+              backgroundColor: pctColors,
+              borderRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: axisColor }, grid: { color: gridColor } },
+              y: { beginAtZero: true, ticks: { color: axisColor }, grid: { color: gridColor }, title: { display: true, text: "% of Reorder Target", color: axisColor } }
+            }
+          }
+        });
+      }
+
+      const barCtx = document.getElementById("analyticsBarChart");
+      if (barCtx) {
+        if (analyticsBarChart) analyticsBarChart.destroy();
+        analyticsBarChart = new Chart(barCtx, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Current Stock (Units)",
+                data: stockVals,
+                backgroundColor: "#ff5a1f",
+                borderRadius: 4
+              },
+              {
+                label: "Reorder Target (Units)",
+                data: targetVals,
+                backgroundColor: "#788296",
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#e5e7eb" } } },
+            scales: {
+              x: { ticks: { color: axisColor }, grid: { color: gridColor } },
+              y: { beginAtZero: true, ticks: { color: axisColor }, grid: { color: gridColor } }
+            }
+          }
+        });
+      }
+
+      const doughCtx = document.getElementById("analyticsDoughnutChart");
+      if (doughCtx) {
+        if (analyticsDoughnutChart) analyticsDoughnutChart.destroy();
+        const delivered = items.filter(x => x.delivery_status === "Delivered").length;
+        const delayed = items.filter(x => x.delivery_status === "Delayed").length;
+        const inProgress = Math.max(0, items.length - delivered - delayed);
+
+        analyticsDoughnutChart = new Chart(doughCtx, {
+          type: "doughnut",
+          data: {
+            labels: ["Delivered (Positive)", "In Transit / Pending", "Delayed (Alert)"],
+            datasets: [{
+              data: [delivered, inProgress, delayed],
+              backgroundColor: ["#00e676", "#ffea00", "#ff2a55"],
+              borderWidth: 2,
+              borderColor: "#111215"
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "bottom", labels: { color: "#e5e7eb" } } }
+          }
+        });
+      }
+    }
+
+    async function fetchItems() {
+      const q = encodeURIComponent(document.getElementById("searchBox").value.trim());
+      const status = encodeURIComponent(document.getElementById("statusFilter").value);
+      const res = await fetch(`/api/items/search?q=${q}&status=${status}`);
+      const data = await res.json();
+      currentItems = data.items || [];
+      updateSummaryCounters(currentItems);
+      renderTable(currentItems);
+      renderAllCharts(currentItems);
+    }
+
+    function clearSearch() {
+      document.getElementById("searchBox").value = "";
+      document.getElementById("statusFilter").value = "ALL";
+      fetchItems();
+    }
+
+    async function addItem() {
+      const msg = document.getElementById("addMsg");
+      const payload = {
+        order_id: document.getElementById("addOrderId").value.trim(),
+        product_name: document.getElementById("addProduct").value.trim(),
+        stock_units: document.getElementById("addStock").value,
+        quantity_ordered: document.getElementById("addQtyNeeded").value,
+        reorder_level: document.getElementById("addReorder").value
+      };
+
+      const res = await fetch("/api/items", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        msg.innerHTML = `<span class="fw-semibold" style="color: var(--pop-red);">${data.error || "Could not add item."}</span>`;
+        return;
+      }
+
+      msg.innerHTML = `<span class="fw-semibold" style="color: var(--pop-green);">${data.message}</span>`;
+      document.getElementById("addOrderId").value = "";
+      document.getElementById("addProduct").value = "";
+      await fetchItems();
+    }
+
+    async function saveRow(id, btn) {
+      const tr = btn.closest("tr");
+      const payload = {
+        order_id: tr.querySelector(".edit-order-id").value.trim(),
+        product_name: tr.querySelector(".edit-product").value.trim(),
+        stock_units: tr.querySelector(".edit-stock").value,
+        quantity_ordered: tr.querySelector(".edit-qty").value,
+        reorder_level: tr.querySelector(".edit-reorder").value,
+        delivery_status: tr.querySelector(".edit-status").value
+      };
+
+      const res = await fetch(`/api/items/${id}/update`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      const banner = document.getElementById("saveBanner");
+
+      if (res.ok) {
+        banner.style.color = "var(--pop-green)";
+        banner.textContent = "Saved!";
+        await fetchItems();
+        setTimeout(() => { banner.textContent = ""; }, 2000);
+      } else {
+        banner.style.color = "var(--pop-red)";
+        banner.textContent = data.error || "Save failed";
+      }
+    }
+
+    updateSummaryCounters(currentItems);
+    renderTable(currentItems);
+    renderAllCharts(currentItems);
+  </script>
 </body>
 </html>
